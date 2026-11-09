@@ -526,6 +526,7 @@ const SITE=[
  {id:"spy",group:"farming",title:"Spy vault loot",short:"Pago and Pavlov with plat prices",desc:"The vault rewards of the Spy missions Pago and Pavlov with drop chances and warframe.market prices, and which one pays more.",wide:1,fn:()=>spyPage()},
  {id:"resources",group:"farming",title:"Resource map",short:"Where to farm each resource",desc:"A star chart of where to farm the common resources. Click a planet, or pick a resource to highlight its planets.",fn:()=>resources()},
  {id:"cascade",group:"builds",title:"Void Cascade",short:"Loadouts for Thrax, trash and more",desc:"Community loadouts for Void Cascade from the Cascade Club builds guide: Warframes, Thrax killers, primers, trash killers and companions.",wide:1,fn:()=>cascadeHome()},
+ {id:"general",group:"builds",title:"General",short:"Our own loadouts",desc:"Loadouts we play ourselves, outside Void Cascade.",wide:1,fn:()=>generalPage()},
  ...CASCADE_PAGES.map(s=>({id:"cascade-"+s.key,group:"cascade",title:"Cascade "+s.short.toLowerCase(),short:s.short,desc:s.desc,wide:1,fn:()=>cascadePage(s.key)})),
  {id:"nightwave",group:"guides",title:"Nightwave",short:"This season's acts and tips",desc:"This season's acts with standing values, a tick list and tips on how to complete each one.",wide:1,fn:()=>nightwave()},
  {id:"factions",group:"guides",title:"Syndicate leveling",short:"Fastest standing methods",desc:"The quickest ways to earn standing with every syndicate, from the daily cap to the best hand-ins.",wide:1,fn:()=>factions()},
@@ -554,7 +555,7 @@ function gameVersion(){
  return `<p class="ver"><b>Game version ${v?esc(v[1]):"unknown"}</b>${build?` &middot; build ${build[1]}-${build[2]}-${build[3]}`:""}${link}</p>`;
 }
 const ICONS={"tasks": "<rect x=\"6\" y=\"4\" width=\"20\" height=\"24\" rx=\"2\"/><path class=\"a\" d=\"M10 11l2 2 3-4M10 19l2 2 3-4\"/><path d=\"M17 12h6M17 20h6\"/>", "frames": "<path d=\"M7 21V14a9 9 0 0 1 18 0v7l-3 5h-4l-2-3-2 3h-4z\"/><path class=\"a\" d=\"M10 15h12l-2 4h-8z\"/>", "weapons": "<path d=\"M27 5L13 19\"/><path d=\"M27 5v6l-6-6z\"/><path class=\"a\" d=\"M10 16l6 6\"/><path d=\"M13 20l-7 7\"/>", "companions": "<path d=\"M16 28c-5 0-9-3-9-6 0-3 3-5 5-7 2-2 6-2 8 0 2 2 5 4 5 7 0 3-4 6-9 6z\"/><g class=\"a\"><circle cx=\"8\" cy=\"12\" r=\"2.2\"/><circle cx=\"13\" cy=\"7\" r=\"2.2\"/><circle cx=\"20\" cy=\"7\" r=\"2.2\"/><circle cx=\"25\" cy=\"12\" r=\"2.2\"/></g>", "mods": "<rect x=\"5\" y=\"4\" width=\"22\" height=\"24\" rx=\"3\"/><path d=\"M5 20h22M10 24h12\"/><circle class=\"a\" cx=\"16\" cy=\"12\" r=\"4\"/>", "arcanes": "<path d=\"M16 3l11 6.5v13L16 29 5 22.5v-13z\"/><path class=\"a\" d=\"M16 9l2 5 5 .5-4 3.5 1.5 5-4.5-3-4.5 3 1.5-5-4-3.5 5-.5z\"/>", "helminth": "<path d=\"M10 3c0 7 12 7 12 13s-12 6-12 13\"/><path class=\"a\" d=\"M22 3c0 7-12 7-12 13s12 6 12 13\"/><path d=\"M12 8h8M11 16h10M12 24h8\"/>", "relics": "<path d=\"M16 3l10 10-10 16L6 13z\"/><path class=\"a\" d=\"M6 13h20M16 3l-4 10 4 16 4-16z\"/>", "relicfinder": "<circle cx=\"14\" cy=\"14\" r=\"8\"/><path class=\"a\" d=\"M20 20l8 8\"/><path d=\"M14 9l3 5-3 5-3-5z\"/>", "relcalc": "<rect x=\"6\" y=\"4\" width=\"20\" height=\"24\" rx=\"2\"/><rect class=\"a\" x=\"10\" y=\"8\" width=\"12\" height=\"5\"/><path d=\"M10 18h2M15 18h2M20 18h2M10 23h2M15 23h2M20 23h2\"/>", "resources": "<circle cx=\"16\" cy=\"16\" r=\"7\"/><ellipse class=\"a\" cx=\"16\" cy=\"16\" rx=\"14\" ry=\"4.5\" transform=\"rotate(-20 16 16)\"/>", "nightwave": "<circle class=\"a\" cx=\"16\" cy=\"18\" r=\"2\"/><path d=\"M11 13a7 7 0 0 0 0 10M21 13a7 7 0 0 1 0 10M7 9a13 13 0 0 0 0 18M25 9a13 13 0 0 1 0 18\"/>", "factions": "<path d=\"M16 3l11 4v8c0 7-5 11-11 14C10 26 5 22 5 15V7z\"/><path class=\"a\" d=\"M11 14l5 4 5-4M11 19l5 4 5-4\"/>", "kahl": "<path d=\"M3 27L16 5l13 22z\"/><path class=\"a\" d=\"M16 5v22\"/><path d=\"M16 27l-5-8M16 27l5-8\"/>", "coda": "<path d=\"M16 28S4 20 4 12a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 8-12 16-12 16z\"/><path class=\"a\" d=\"M8 16h4l2-4 3 7 2-3h5\"/>", "kuva": "<path d=\"M7 17a9 9 0 1 1 18 0c0 3-1 4-2 5v4h-3v-2h-2v2h-2v-2h-2v2h-3v-4c-1-1-4-2-4-5z\"/><circle class=\"a\" cx=\"12\" cy=\"16\" r=\"2\"/><circle class=\"a\" cx=\"20\" cy=\"16\" r=\"2\"/>", "baro": "<circle cx=\"16\" cy=\"16\" r=\"12\"/><path class=\"a\" d=\"M16 10l1.8 4 4.2.4-3.2 2.8 1 4.2-3.8-2.2-3.8 2.2 1-4.2L10 14.4l4.2-.4z\"/>", "backup": "<path d=\"M5 20v6h22v-6\"/><path class=\"a\" d=\"M16 5v15M10 14l6 6 6-6\"/>"};
-Object.assign(ICONS,{"cascade-warframes":ICONS.frames,"cascade-companions":ICONS.companions,
+Object.assign(ICONS,{"cascade-warframes":ICONS.frames,general:ICONS.frames,"cascade-companions":ICONS.companions,
  "cascade-thrax-killers":'<circle cx="16" cy="16" r="10"/><path d="M16 3v8M16 21v8M3 16h8M21 16h8"/><circle class="a" cx="16" cy="16" r="3"/>',
  "cascade-primers-utility":'<path d="M12 4h8M14 4v8L7 25a3 3 0 0 0 3 4h12a3 3 0 0 0 3-4l-7-13V4"/><path class="a" d="M10 21h12"/>',
  "cascade-trash-killers":'<path d="M6 26L22 6M10 28L26 10"/><path class="a" d="M22 6l4 4M5 22l5 5"/>',
@@ -1206,14 +1207,14 @@ app.addEventListener("mouseover",e=>{const t=e.target.closest&&e.target.closest(
 app.addEventListener("focusin",e=>{const t=e.target.closest&&e.target.closest(".mtile,.marc");if(t)placeTip(t)});
 const modShots=l=>(l||[]).map(s=>`<div class="mods"><div class="mloadout"><div class="mgrid">${s.rows.map(r=>`<div class="mrow${r.length<3?" few":""}">${r.map(n=>modTile(n)).join("")}</div>`).join("")}</div>${s.arcanes.length?`<div class="marcs">${s.arcanes.map(n=>modTile(n,1)).join("")}</div>`:""}</div>${s.other.length?`<small class="tag">${s.other.map(esc).join(" &middot; ")}</small>`:""}</div>`).join("");
 function buildCard(it){
- const bs=it.doc?CASCADE.docs[it.doc]||[]:[],d=DIFF[it.d];let si=0;
+ const bs=it.builds||(it.doc?CASCADE.docs[it.doc]||[]:[]),d=DIFF[it.d];let si=0;
  const head=`<span class="bhead">${cimg(it.n)}<span><b>${esc(it.n)}</b>${d||it.t?`<small class="tag">${d?`<span class="dot d-${it.d}"></span>${esc(d[0])}`:""}${d&&it.t?" &middot; ":""}${esc(it.t)}</small>`:""}</span></span><span class="tag">${bs.length?`${bs.length} build${bs.length>1?"s":""}`:"no build yet"}</span>`;
  if(!bs.length)return`<div class="relic bcard"><div class="bsum">${head}</div></div>`;
- const shots=bs.map(b=>b.by?(CASCADE_MODS[it.doc]||[])[si++]:null);
+ const shots=it.mods||bs.map(b=>b.by?(CASCADE_MODS[it.doc]||[])[si++]:null);
  const notes=l=>l.length>3?bullets(l.slice(0,3))+`<details class="more"><summary>${l.length-3} more notes</summary>${bullets(l.slice(3))}</details>`:bullets(l);
  const panel=(b,i)=>`<div class="bpanel${shots[i]?"":" nomods"}" role="tabpanel"${i?" hidden":""}>${shots[i]?`<div class="bmods">${modShots(shots[i])}</div>`:""}<div class="bnote">${b.meta.length?`<div class="bmeta">${b.meta.map(m=>`<span>${esc(m)}</span>`).join("")}</div>`:""}${b.notes.length?notes(b.notes):""}${b.by?`<small class="tag">Build by ${esc(b.by)}</small>`:""}</div></div>`;
  const tabs=bs.length>1?`<div class="btabs" role="tablist">${bs.map((b,i)=>`<button type="button" class="btab${i?"":" on"}" role="tab" aria-selected="${!i}" data-bt="${i}">${esc(b.title||"Build "+(i+1))}</button>`).join("")}</div>`:`${bs[0].title?`<h4 class="btitle">${esc(bs[0].title)}</h4>`:""}`;
- return`<details class="relic bcard"><summary class="bsum">${head}</summary>${tabs}${bs.map(panel).join("")}<a class="bsrc" href="${esc(DOC(it.doc))}" target="_blank" rel="noopener">Original guide with loadout screenshots</a></details>`;
+ return`<details class="relic bcard"><summary class="bsum">${head}</summary>${tabs}${bs.map(panel).join("")}${it.doc?`<a class="bsrc" href="${esc(DOC(it.doc))}" target="_blank" rel="noopener">Original guide with loadout screenshots</a>`:""}</details>`;
 }
 function cascadeHome(){
  const n=s=>s.groups.reduce((t,g)=>t+g.items.length,0);
@@ -1230,6 +1231,17 @@ function cascadePage(key){
   body=(key=="warframes"?`<section><h2>How hard is it to play?</h2><p class="tag">${esc(sec.desc)}</p><ul class="legend">${CASCADE.legend.map(([c,t])=>`<li><span class="dot d-${c}"></span><b>${esc(DIFF[c][0])}</b><small>${esc(t)}</small></li>`).join("")}</ul></section>`:"")+
   sec.groups.map(g=>`<section><h2>${esc(g.title)}<small>${g.items.length} entries</small></h2>${g.desc?`<p class="tag">${esc(g.desc)}</p>`:""}<div class="bgrid">${g.items.map(buildCard).join("")}</div></section>`).join("");}
  app.innerHTML=cTabs(key)+body;
+}
+// Our own builds, drawn with the same cards as the Cascade builds. mods: one list of screenshots (frame, weapon) per build.
+const GENERAL=[
+ {title:"Warframes",items:[
+  {n:"Banshee",t:"Banshee Prime with Amprex",builds:[{title:"Evade Weakpoint Banshee",meta:["Shards","2x casting speed (Tauforged Amber), 3x ability strength (Tauforged Crimson)","Helminth","Evade over Sound Quake (4th ability)"],notes:[],by:"Knightmareframe"}],
+   mods:[[{rows:[["Corrosive Projection","Primed Sure Footed"],["Primed Continuity","Primed Flow","Stretch","Umbral Intensify"],["Resonance","Transient Fortitude","Blind Rage","Constitution"]],arcanes:["Arcane Concentration","Arcane Crepuscular"],other:[]},
+    {rows:[["Vigilante Supplies"],["Spectral Serration","Primed Shred","Galvanized Chamber","Vital Sense"],["Galvanized Aptitude","Malignant Force","Rime Rounds","Critical Delay"]],arcanes:["Primary Crux"],other:["Amprex"]}]]},
+ ]},
+];
+function generalPage(){
+ app.innerHTML=GENERAL.map(g=>`<section><h2>${esc(g.title)}<small>${g.items.length} entries</small></h2><div class="bgrid">${g.items.map(buildCard).join("")}</div></section>`).join("");
 }
 const page=()=>curr().id;
 function render(){const p=curr();p.fn();decorate(p)}
